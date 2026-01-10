@@ -1,0 +1,221 @@
+﻿@page "/invoice/step3"
+@using static Microsoft.AspNetCore.Components.Web.RenderMode
+@rendermode InteractiveServer
+@inject InvoiceDraft Draft
+@inject NavigationManager Nav
+
+<div class="container mt-4">
+    <div class="card mb-3">
+        <div class="card-header bg-primary text-white">
+            <h3>Step 3 - Party Information</h3>
+        </div>
+    </div>
+
+    <!-- Issuer Section -->
+    <div class="card mb-3">
+        <div class="card-header">
+            <h5>🏢 Issuer (Your Company)</h5>
+        </div>
+        <div class="card-body">
+            <div class="mb-3">
+                <label class="form-label">Company Name:</label>
+                <input type="text" class="form-control"
+                       value="@_issuerName"
+                       @onchange="OnIssuerNameChanged"
+                       placeholder="Your company name" />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Tax Registration Number:</label>
+                <input type="text" class="form-control"
+                       value="@_issuerTaxId"
+                       @onchange="OnIssuerTaxIdChanged"
+                       placeholder="9-digit tax ID (e.g., 379004372)"
+                       maxlength="9" />
+            </div>
+        </div>
+    </div>
+
+    <!-- Receiver Section -->
+    <div class="card mb-3">
+        <div class="card-header">
+            <h5>👤 Receiver (Customer)</h5>
+        </div>
+        <div class="card-body">
+            <div class="mb-3">
+                <label class="form-label">Receiver Type:</label>
+                <select class="form-control" value="@_receiverType" @onchange="OnReceiverTypeChanged">
+                    <option value="B">Business</option>
+                    <option value="P">Person</option>
+                    <option value="F">Foreigner</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Receiver Name:</label>
+                <input type="text" class="form-control"
+                       value="@_receiverName"
+                       @onchange="OnReceiverNameChanged"
+                       placeholder="Customer name" />
+            </div>
+
+            @if (_receiverType == "P")
+            {
+                <div class="mb-3">
+                    <label class="form-label">National ID (14 digits):</label>
+                    <input type="text" class="form-control"
+                           value="@_receiverId"
+                           @onchange="OnReceiverIdChanged"
+                           placeholder="e.g., 12345678901234"
+                           maxlength="14" />
+                </div>
+            }
+            else if (_receiverType == "B")
+            {
+                <div class="mb-3">
+                    <label class="form-label">Tax Registration Number (9 digits):</label>
+                    <input type="text" class="form-control"
+                           value="@_receiverId"
+                           @onchange="OnReceiverIdChanged"
+                           placeholder="e.g., 123456789"
+                           maxlength="9" />
+                </div>
+            }
+        </div>
+    </div>
+
+    <!-- Tax Rate Section -->
+    <div class="card mb-3">
+        <div class="card-header">
+            <h5>💰 Tax Configuration</h5>
+        </div>
+        <div class="card-body">
+            <div class="mb-3">
+                <label class="form-label">Tax Rate (%):</label>
+                <input type="number" class="form-control"
+                       value="@_taxRate"
+                       @onchange="OnTaxRateChanged"
+                       min="0" max="100" step="0.01" />
+                <small class="text-muted">Standard VAT rate in Egypt is 14%</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-footer">
+            <button type="button" class="btn btn-secondary me-2" @onclick="Back">
+                Back
+            </button>
+            <button type="button" class="btn btn-primary" @onclick="Next">
+                Next
+            </button>
+        </div>
+    </div>
+</div>
+
+@code {
+    private string _issuerName = "";
+    private string _issuerTaxId = "379004372";
+    private string _receiverType = "P";
+    private string _receiverName = "";
+    private string _receiverId = "";
+    private decimal _taxRate = 14m;
+
+    protected override void OnInitialized()
+    {
+        _issuerName = Draft.Issuer?.name ?? "";
+        _issuerTaxId = Draft.IssuerTaxId ?? "379004372";
+        _receiverType = Draft.ReceiverType ?? "P";
+        _receiverName = Draft.Receiver?.name ?? "";
+        _receiverId = Draft.Receiver?.id ?? "";
+        _taxRate = Draft.TaxRate;
+    }
+
+    private void OnIssuerNameChanged(ChangeEventArgs e)
+    {
+        _issuerName = e.Value?.ToString() ?? "";
+        Console.WriteLine($"Issuer Name: {_issuerName}");
+    }
+
+    private void OnIssuerTaxIdChanged(ChangeEventArgs e)
+    {
+        _issuerTaxId = e.Value?.ToString() ?? "";
+        Console.WriteLine($"Issuer Tax ID: {_issuerTaxId}");
+    }
+
+    private void OnReceiverTypeChanged(ChangeEventArgs e)
+    {
+        _receiverType = e.Value?.ToString() ?? "P";
+        _receiverId = "";
+        Console.WriteLine($"Receiver Type: {_receiverType}");
+    }
+
+    private void OnReceiverNameChanged(ChangeEventArgs e)
+    {
+        _receiverName = e.Value?.ToString() ?? "";
+        Console.WriteLine($"Receiver Name: {_receiverName}");
+    }
+
+    private void OnReceiverIdChanged(ChangeEventArgs e)
+    {
+        _receiverId = e.Value?.ToString() ?? "";
+        Console.WriteLine($"Receiver ID: {_receiverId}");
+    }
+
+    private void OnTaxRateChanged(ChangeEventArgs e)
+    {
+        if (decimal.TryParse(e.Value?.ToString(), out var rate))
+        {
+            _taxRate = rate;
+            Console.WriteLine($"Tax Rate: {_taxRate}%");
+        }
+    }
+
+    private void Next()
+    {
+        // Validate issuer
+        if (string.IsNullOrWhiteSpace(_issuerName))
+        {
+            Console.WriteLine("Issuer name is required");
+            return;
+        }
+
+        if (string.IsNullOrWhiteSpace(_issuerTaxId))
+        {
+            Console.WriteLine("Issuer tax ID is required");
+            return;
+        }
+
+        // Validate receiver
+        if (string.IsNullOrWhiteSpace(_receiverName))
+        {
+            Console.WriteLine("Receiver name is required");
+            return;
+        }
+
+        if (_receiverType == "P" && string.IsNullOrWhiteSpace(_receiverId))
+        {
+            Console.WriteLine("National ID is required for persons");
+            return;
+        }
+
+        // Save to Draft
+        Draft.Issuer.name = _issuerName;
+        Draft.Issuer.id = _issuerTaxId;
+        Draft.IssuerTaxId = _issuerTaxId;
+
+        Draft.ReceiverType = _receiverType;
+        Draft.Receiver.name = _receiverName;
+        Draft.Receiver.id = _receiverId;
+
+        Draft.TaxRate = _taxRate;
+
+        Console.WriteLine($"Navigating to Step 4");
+        Nav.NavigateTo("/invoice/step4");
+    }
+
+    private void Back()
+    {
+        Nav.NavigateTo("/invoice/step2");
+    }
+}

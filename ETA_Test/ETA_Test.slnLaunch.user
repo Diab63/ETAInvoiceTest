@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "New Profile",
+    "Projects": [
+      {
+        "Path": "ETA_Test.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "..\\EtaBlazor\\EtaBlazor.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]

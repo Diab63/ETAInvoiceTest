@@ -1,0 +1,3 @@
+﻿<Project>
+  <Import Project="..\build\ETA_Test.props" />
+</Project>

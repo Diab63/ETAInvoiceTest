@@ -1,0 +1,59 @@
+﻿@page "/"
+@using static Microsoft.AspNetCore.Components.Web.RenderMode
+@rendermode InteractiveServer
+@inject NavigationManager Nav
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h3>Login with Taxpayer ID</h3>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label class="form-label">Taxpayer ID:</label>
+                        <input type="text" class="form-control"
+                               value="@_taxpayerId"
+                               @onchange="OnTaxpayerIdChanged"
+                               placeholder="Enter Taxpayer ID" />
+                    </div>
+
+                    @if (!string.IsNullOrEmpty(_error))
+                    {
+                        <div class="alert alert-danger">@_error</div>
+                    }
+
+                    <button type="button" class="btn btn-primary w-100" @onclick="DoLogin">
+                        Login
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    private string _taxpayerId = "";
+    private string _error = "";
+
+    private void OnTaxpayerIdChanged(ChangeEventArgs e)
+    {
+        _taxpayerId = e.Value?.ToString() ?? "";
+        _error = "";
+    }
+
+    private void DoLogin()
+    {
+        _error = "";
+
+        if (_taxpayerId.Trim() != "379004372")
+        {
+            _error = "Access denied: Invalid taxpayer ID.";
+            return;
+        }
+
+        Console.WriteLine($"Login successful for: {_taxpayerId}");
+        Nav.NavigateTo("/invoice/step1");
+    }
+}

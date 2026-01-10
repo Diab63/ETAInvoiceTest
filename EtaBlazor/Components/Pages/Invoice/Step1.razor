@@ -1,0 +1,79 @@
+@page "/invoice/step1"
+@using static Microsoft.AspNetCore.Components.Web.RenderMode
+@rendermode InteractiveServer
+@inject InvoiceDraft Draft
+@inject NavigationManager Nav
+
+<div class="container mt-4">
+    <div class="card">
+        <div class="card-header">
+            <h3>Step 1 - Document Type</h3>
+        </div>
+        <div class="card-body">
+            <div class="mb-3">
+                <label class="form-label">Document Type:</label>
+                <select class="form-control" value="@_documentType" @onchange="OnDocumentTypeChanged">
+                    <option value="">Select</option>
+                    <option value="I">Invoice</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Document Version:</label>
+                <select class="form-control" value="@_documentVersion" @onchange="OnDocumentVersionChanged">
+                    <option value="">Select</option>
+                    <option value="0.9">0.9</option>
+                </select>
+            </div>
+
+            <div class="mt-3 p-2 bg-light rounded">
+                <small class="text-muted">
+                    Selected: @(_documentType ?? "None") - @(_documentVersion ?? "None")
+                </small>
+            </div>
+        </div>
+        <div class="card-footer">
+            <button type="button" class="btn btn-primary" @onclick="Next">
+                Continue
+            </button>
+        </div>
+    </div>
+</div>
+
+@code {
+    private string _documentType = "I";
+    private string _documentVersion = "0.9";
+
+    protected override void OnInitialized()
+    {
+        _documentType = Draft.DocumentType ?? "I";
+        _documentVersion = Draft.DocumentVersion ?? "0.9";
+    }
+
+    private void OnDocumentTypeChanged(ChangeEventArgs e)
+    {
+        _documentType = e.Value?.ToString() ?? "";
+        Console.WriteLine($"Document Type changed to: {_documentType}");
+    }
+
+    private void OnDocumentVersionChanged(ChangeEventArgs e)
+    {
+        _documentVersion = e.Value?.ToString() ?? "";
+        Console.WriteLine($"Document Version changed to: {_documentVersion}");
+    }
+
+    private void Next()
+    {
+        if (string.IsNullOrWhiteSpace(_documentType))
+        {
+            Console.WriteLine("Document type is required");
+            return;
+        }
+
+        Draft.DocumentType = _documentType;
+        Draft.DocumentVersion = _documentVersion;
+
+        Console.WriteLine($"Navigating to Step 2 - Type: {Draft.DocumentType}, Version: {Draft.DocumentVersion}");
+        Nav.NavigateTo("/invoice/step2");
+    }
+}

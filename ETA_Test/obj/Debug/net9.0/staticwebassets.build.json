@@ -1,0 +1,20 @@
+{
+  "Version": 1,
+  "Hash": "WIZQCpqPyVJieWpFzXCqwi7R2+/kXXZKOABrg6cRb9Q=",
+  "Source": "ETA_Test",
+  "BasePath": "_content/ETA_Test",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [
+    {
+      "Name": "ETA_Test\\wwwroot",
+      "Source": "ETA_Test",
+      "ContentRoot": "C:\\Users\\a\\source\\repos\\ETA_FullProject\\ETA_Test\\wwwroot\\",
+      "BasePath": "_content/ETA_Test",
+      "Pattern": "**"
+    }
+  ],
+  "Assets": [],
+  "Endpoints": []
+}

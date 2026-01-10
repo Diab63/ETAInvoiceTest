@@ -1,0 +1,44 @@
+[
+  {
+    "ContainingType": "EtaCallbackController",
+    "Method": "InvoiceCallback",
+    "RelativePath": "api/eta/notifications/invoice",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "InvoiceController",
+    "Method": "SubmitInvoice",
+    "RelativePath": "api/invoices/submit",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "invoice",
+        "Type": "ETA_Test.Models.Invoice",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "EtaBackend.Controllers.TestController",
+    "Method": "GetToken",
+    "RelativePath": "api/test/token",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "onbehalfof",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  }
+]
