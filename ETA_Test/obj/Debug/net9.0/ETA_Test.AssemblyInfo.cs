@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ETA_Test")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c36a0f058d5c4fde19b6666b65768eee2bc73ead")]
 [assembly: System.Reflection.AssemblyProductAttribute("ETA_Test")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ETA_Test")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

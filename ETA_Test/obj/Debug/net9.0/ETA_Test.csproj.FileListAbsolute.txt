@@ -122,3 +122,4 @@ C:\Users\a\source\repos\ETA_FullProject\ETA_Test\obj\Debug\net9.0\refint\ETA_Tes
 C:\Users\a\source\repos\ETA_FullProject\ETA_Test\obj\Debug\net9.0\ETA_Test.pdb
 C:\Users\a\source\repos\ETA_FullProject\ETA_Test\obj\Debug\net9.0\ETA_Test.genruntimeconfig.cache
 C:\Users\a\source\repos\ETA_FullProject\ETA_Test\obj\Debug\net9.0\ref\ETA_Test.dll
+C:\Users\a\source\repos\ETA_FullProject\ETA_Test\obj\Debug\net9.0\ETA_Test.sourcelink.json

@@ -197,3 +197,4 @@ C:\Users\a\source\repos\ETA_FullProject\EtaBlazor\obj\Debug\net9.0\refint\EtaBla
 C:\Users\a\source\repos\ETA_FullProject\EtaBlazor\obj\Debug\net9.0\EtaBlazor.pdb
 C:\Users\a\source\repos\ETA_FullProject\EtaBlazor\obj\Debug\net9.0\EtaBlazor.genruntimeconfig.cache
 C:\Users\a\source\repos\ETA_FullProject\EtaBlazor\obj\Debug\net9.0\ref\EtaBlazor.dll
+C:\Users\a\source\repos\ETA_FullProject\EtaBlazor\obj\Debug\net9.0\EtaBlazor.sourcelink.json

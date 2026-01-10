@@ -71,3 +71,4 @@ C:\Users\a\source\repos\ETA_Test\obj\Debug\net9.0\staticwebassets.build.json
 C:\Users\a\source\repos\ETA_Test\obj\Debug\net9.0\staticwebassets.build.json
 C:\Users\a\source\repos\ETA_Test\obj\Debug\net9.0\staticwebassets.build.json
 C:\Users\a\source\repos\ETA_FullProject\ETA_Test\obj\Debug\net9.0\staticwebassets.build.json
+C:\Users\a\source\repos\ETA_FullProject\ETA_Test\obj\Debug\net9.0\staticwebassets.build.json
